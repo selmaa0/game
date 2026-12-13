@@ -15,6 +15,21 @@ FetchContent_MakeAvailable(raylib)
 add_executable(dungeon src/main.cpp)
 target_compile_features(dungeon PRIVATE cxx_std_17)
 target_link_libraries(dungeon PRIVATE raylib)
+
+# Extract the free Undead tileset here to enable the optional art.
+set(terrain "${CMAKE_CURRENT_SOURCE_DIR}/assets/tilesets/undead/PNG/Ground_rocks.png")
+if(EXISTS "${terrain}")
+    target_compile_definitions(dungeon PRIVATE HAS_TERRAIN)
+    if(EMSCRIPTEN)
+        target_link_options(dungeon PRIVATE "--preload-file" "${terrain}@/terrain.png")
+        set_property(TARGET dungeon APPEND PROPERTY LINK_DEPENDS "${terrain}")
+    else()
+        add_custom_command(TARGET dungeon POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different "${terrain}"
+                "$<TARGET_FILE_DIR:dungeon>/terrain.png" VERBATIM)
+    endif()
+endif()
+
 if(EMSCRIPTEN)
     set_target_properties(dungeon PROPERTIES SUFFIX ".html")
     target_link_options(dungeon PRIVATE "-sUSE_GLFW=3")
