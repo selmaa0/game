@@ -34,4 +34,7 @@ public:
         }
         tiles[y * width + x] = tile;
     }
+
+    int getWidth() const { return width; }
+    int getHeight() const { return height; }
 };

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dungeon</title>
+<style>
+body { margin:0; background:#0f1320; overflow:hidden }
+canvas { display:block; width:100vw!important; height:100vh!important;
+         object-fit:contain; image-rendering:pixelated }
+button { position:fixed; right:12px; bottom:10px; padding:6px 12px;
+         background:#202839; color:white; border:1px solid #53627a; cursor:pointer }
+:fullscreen button { display:none }
+</style>
+<canvas id="canvas" tabindex="0"></canvas>
+<button id="expand">Fullscreen (F)</button>
+<script>
+var Module = {canvas: document.getElementById('canvas')};
+function toggleScreen() {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen();
+}
+document.getElementById('expand').onclick = toggleScreen;
+document.addEventListener('keydown', function(e) {
+    if (e.code === 'KeyF' && !e.repeat) toggleScreen();
+});
+</script>
+{{{ SCRIPT }}}
+</html>
